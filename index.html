@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Excellency Education & Transport</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="logo">
+    <img src="images/LOGO.jpeg" alt="Excellency Logo">
+  </div>
+  <div class="nav-links">
+    <a href="index.html" class="active">Home</a>
+    <a href="about.html">About</a>
+    <a href="#services">Services</a>
+    <a href="transport.html">Transport</a>
+    <a href="contact.html">Contact</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-text">
+      <span class="platform-label">Excellency Services Platform</span>
+      <h1>One Trusted Platform for Child Care, Learning & Transport</h1>
+      <p>Safe, structured, and reliable services designed to support families throughout the school week and beyond.</p>
+      <div class="hero-buttons">
+        <a href="#booking" class="btn primary">Book Online</a>
+        <a href="contact.html" class="btn secondary">Contact Us</a>
+      </div>
+    </div>
+    <div class="hero-image">
+      <img src="images/PIC1 EAP.jpeg" id="heroSlide" alt="Excellency Academy">
+      <p class="click-text">Click image to view next</p>
+    </div>
+  </div>
+</section>
+
+<section class="quick-actions">
+  <a href="#booking">🧸 Book Day-Care</a>
+  <a href="#booking">📘 Book After-Care</a>
+  <a href="transport.html#booking">🚌 Book Transport</a>
+</section>
+
+<section class="why-us">
+  <h2>Why Parents Trust Excellency</h2>
+  <div class="reasons">
+    <div>Safe & supervised environments</div>
+    <div>Education-focused care</div>
+    <div>Reliable weekday scholar transport</div>
+    <div>Clear operating hours</div>
+    <div>Community-based & trusted</div>
+  </div>
+</section>
+
+<section class="services" id="services">
+  <h2>Our Services & Pricing</h2>
+  <div class="service-grid">
+    <div class="card">
+      <span class="badge">Day-Care</span>
+      <h4>🧸 Day-Care Services</h4>
+      <ul>
+        <li><strong>Time:</strong> 06:00 – 17:00</li>
+        <li><strong>Monthly Fee:</strong> R450 – R550</li>
+        <li><strong>Registration:</strong> R150 (once-off)</li>
+        <li>Structured learning & play</li>
+      </ul>
+    </div>
+    <div class="card">
+      <span class="badge">After-Care</span>
+      <h4>📘 After-Care Services</h4>
+      <ul>
+        <li><strong>Time:</strong> 13:30 – 17:00</li>
+        <li><strong>Monthly Fee:</strong> R350</li>
+        <li><strong>Registration:</strong> R150 (once-off)</li>
+        <li>Homework & academic support</li>
+      </ul>
+    </div>
+    <div class="card">
+      <span class="badge">Scholar Transport</span>
+      <h4>🚌 Weekday Transport</h4>
+      <ul>
+        <li>Zamdela → Zamdela: <strong>R580</strong></li>
+        <li>Sasolburg → Sasolburg: <strong>R600</strong></li>
+        <li>Zamdela → Town: <strong>R650</strong></li>
+        <li>Amelia / Mooidraai → Town: <strong>R690</strong></li>
+        <li>France / Irag → Town: <strong>R660</strong></li>
+      </ul>
+    </div>
+    <div class="card">
+      <span class="badge">Private Transport</span>
+      <h4>🚗 Weekend Transport</h4>
+      <ul>
+        <li>Available Saturdays & Sundays</li>
+        <li>Pre-booking required</li>
+        <li>Pricing based on route</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="booking" id="booking">
+  <h2>Online Booking</h2>
+  <p>Submit a booking request and we will confirm availability.</p>
+  <form onsubmit="sendBooking(); return false;">
+    <input type="text" id="bname" placeholder="Parent / Guardian Name" required>
+    <input type="tel" id="bphone" placeholder="Phone Number" required>
+    <select id="bservice" required>
+      <option value="">Select Service</option>
+      <option>Day-Care (Weekdays)</option>
+      <option>After-Care (Weekdays)</option>
+      <option>Scholar Transport (Weekdays)</option>
+      <option>Private Transport (Weekends)</option>
+    </select>
+    <input type="date" id="bdate" required>
+    <textarea id="bnotes" placeholder="Additional notes (optional)"></textarea>
+    <button type="submit">Submit Booking</button>
+  </form>
+</section>
+
+<footer>
+  <p>© Excellency Education & Transport</p>
+</footer>
+
+<script>
+/* CLICK IMAGE GALLERY */
+const slides = [
+  "images/PIC1 EAP.jpeg",
+  "images/PIC2 EAP.jpeg",
+  "images/PIC3 EAP.jpeg"
+];
+let currentSlide = 0;
+const heroSlide = document.getElementById("heroSlide");
+heroSlide.addEventListener("click", () => {
+  heroSlide.style.opacity = "0";
+  setTimeout(() => {
+    currentSlide = (currentSlide + 1) % slides.length;
+    heroSlide.src = slides[currentSlide];
+    heroSlide.style.opacity = "1";
+  }, 1200);
+});
+
+/* BOOKING FORM */
+function sendBooking() {
+  const text =
+    `BOOKING REQUEST%0A%0A` +
+    `Name: ${bname.value}%0A` +
+    `Phone: ${bphone.value}%0A` +
+    `Service: ${bservice.value}%0A` +
+    `Date: ${bdate.value}%0A` +
+    `Notes: ${bnotes.value}`;
+  window.location.href = "mailto:asekeleoane@gmail.com?subject=Booking Request&body=" + text;
+}
+</script>

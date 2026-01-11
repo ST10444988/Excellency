@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Transport Services | Excellency Education & Transport</title>
+  <meta name="description" content="Reliable scholar and private transport services by Excellency. Safe weekday school transport and flexible weekend transport solutions.">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* WhatsApp floating button */
+    .whatsapp-float {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: #25D366;
+      color: white;
+      font-size: 18px;
+      padding: 12px 20px;
+      border-radius: 50px;
+      text-decoration: none;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+      transition: background 0.3s;
+      z-index: 1000;
+    }
+    .whatsapp-float:hover {
+      background: #1DA851;
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<nav class="nav">
+  <div class="logo">
+    <img src="images/LOGO.jpeg" alt="Excellency Logo">
+  </div>
+  <div class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="transport.html" class="active">Transport</a>
+    <a href="contact.html">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content" style="grid-template-columns: 1fr;">
+    <div class="hero-text" style="text-align:center;">
+      <span class="platform-label">Excellency Transport Services</span>
+      <h1>Safe, Reliable & Community-Based Transport</h1>
+      <p>
+        Transport solutions designed around school schedules,
+        family routines, and peace of mind.
+      </p>
+      <div class="hero-buttons">
+        <a href="#booking" class="btn primary">Book Transport</a>
+        <a href="contact.html" class="btn secondary">Contact Us</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRANSPORT SERVICES -->
+<section class="services" id="services">
+  <h2>Our Transport Services</h2>
+  <div class="service-grid">
+    <!-- SCHOLAR TRANSPORT -->
+    <div class="card">
+      <span class="badge">Weekdays</span>
+      <h4>🚌 Scholar Transport</h4>
+      <p>
+        Reliable weekday transport for school-going children,
+        aligned with our day-care and after-care services.
+      </p>
+      <ul>
+        <li>Monday – Friday</li>
+        <li>Consistent pickup & drop-off</li>
+        <li>Child safety focused</li>
+      </ul>
+    </div>
+    <!-- PRIVATE TRANSPORT -->
+    <div class="card">
+      <span class="badge">Weekends</span>
+      <h4>🚗 Private Transport</h4>
+      <p>
+        Flexible private transport available on weekends only,
+        ideal for family needs and special arrangements.
+      </p>
+      <ul>
+        <li>Saturday & Sunday</li>
+        <li>Pre-booking required</li>
+        <li>Pricing based on route</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- TRANSPORT PRICING -->
+<section class="why-us">
+  <h2>Scholar Transport Pricing</h2>
+  <div class="reasons">
+    <div>Zamdela → Zamdela<br><strong>R580 per month</strong></div>
+    <div>Sasolburg → Sasolburg<br><strong>R600 per month</strong></div>
+    <div>Zamdela → Town<br><strong>R650 per month</strong></div>
+    <div>Amelia / Mooidraai → Town<br><strong>R690 per month</strong></div>
+    <div>France / Irag → Town<br><strong>R660 per month</strong></div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how-it-works">
+  <h2>How Transport Booking Works</h2>
+  <div class="steps">
+    <div>1️⃣ Choose transport type</div>
+    <div>2️⃣ Select date & route</div>
+    <div>3️⃣ Fill the booking form below</div>
+    <div>4️⃣ Confirmation sent via email</div>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section class="booking" id="booking">
+  <h2>Transport Booking Request</h2>
+  <p>
+    Scholar transport is available on weekdays.
+    Private transport is available on weekends only.
+  </p>
+
+  <form onsubmit="sendTransport(); return false;">
+    <input type="text" id="tname" placeholder="Parent / Guardian Name" required>
+    <input type="tel" id="tphone" placeholder="Phone Number" required>
+    <select id="tservice" required>
+      <option value="">Select Transport Type</option>
+      <option>Scholar Transport (Weekdays)</option>
+      <option>Private Transport (Weekends)</option>
+    </select>
+    <input type="text" id="tpickup" placeholder="Pickup Location" required>
+    <input type="text" id="tdestination" placeholder="Destination" required>
+    <input type="date" id="tdate" required>
+    <button type="submit">Submit Transport Request</button>
+  </form>
+</section>
+
+<!-- WHATSAPP FLOATING CTA -->
+<a href="https://wa.me/27837275420" class="whatsapp-float" target="_blank">
+  💬 WhatsApp Us
+</a>
+
+<!-- FOOTER -->
+<footer>
+  <p>© Excellency Education & Transport</p>
+</footer>
+
+<script>
+function sendTransport() {
+  const text = `TRANSPORT REQUEST%0A%0A` +
+               `Name: ${tname.value}%0A` +
+               `Phone: ${tphone.value}%0A` +
+               `Service: ${tservice.value}%0A` +
+               `Pickup: ${tpickup.value}%0A` +
+               `Destination: ${tdestination.value}%0A` +
+               `Date: ${tdate.value}`;
+
+  // Opens default email client with prefilled message
+  window.location.href = "mailto:asekeleoane@gmail.com?subject=Transport Request&body=" + text;
+}
+</script>
+
+</body>
+</html>
